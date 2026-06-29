@@ -203,7 +203,11 @@ export function UserManagement() {
       {/* Header with Create User */}
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-bold text-neutral-900">Users</h2>
-        <Button onClick={() => setShowCreateModal(true)} leftIcon={<Users size={16} />} size="sm">
+        <Button
+          onClick={() => setShowCreateModal(true)}
+          leftIcon={<Users size={16} />}
+          size="sm"
+        >
           Create User
         </Button>
       </div>
@@ -484,14 +488,17 @@ export function UserManagement() {
         onRoleChange={(role) =>
           selectedUser && handleRoleChange(selectedUser._id, role)
         }
-        onPermissionsChange={() => fetchUsers()}
+        onPermissionsChange={() => fetchUsers(pagination.page)}
         actionLoading={actionLoading === selectedUser?._id}
       />
 
       <CreateUserModal
         isOpen={showCreateModal}
         onClose={() => setShowCreateModal(false)}
-        onCreated={() => { fetchUsers(); fetchStats(); }}
+        onCreated={() => {
+          fetchUsers(pagination.page);
+          fetchStats();
+        }}
       />
     </div>
   );

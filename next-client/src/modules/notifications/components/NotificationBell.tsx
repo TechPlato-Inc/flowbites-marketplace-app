@@ -214,16 +214,22 @@ export function NotificationBell() {
     }
 
     if (notification.link) {
-      const dashboardBase = user?.role === "creator"
-        ? "/dashboard/creator"
-        : user?.role === "admin"
-          ? "/dashboard/admin"
-          : "/dashboard/buyer";
+      const dashboardBase =
+        user?.role === "creator"
+          ? "/dashboard/creator"
+          : user?.role === "admin"
+            ? "/dashboard/admin"
+            : "/dashboard/buyer";
       const tabParam = user?.role === "buyer" ? "tab" : "view";
 
       if (notification.link.startsWith("/dashboard/messages")) {
         router.push(`${dashboardBase}?${tabParam}=messages`);
-      } else if (notification.link === "/dashboard/buyer" || notification.link === "/dashboard/creator" || notification.link === "/dashboard/admin" || notification.link === "/dashboard") {
+      } else if (
+        notification.link === "/dashboard/buyer" ||
+        notification.link === "/dashboard/creator" ||
+        notification.link === "/dashboard/admin" ||
+        notification.link === "/dashboard"
+      ) {
         router.push(dashboardBase);
       } else {
         router.push(notification.link);
@@ -276,7 +282,7 @@ export function NotificationBell() {
       {/* Dropdown */}
       {isOpen && (
         <div
-          className="absolute top-full right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-neutral-200 overflow-hidden z-50"
+          className="absolute top-full right-0 mt-2 w-[calc(100vw-1rem)] max-w-sm sm:w-80 bg-white rounded-xl shadow-xl border border-neutral-200 overflow-hidden z-50"
           role="menu"
           aria-orientation="vertical"
           aria-labelledby="notification-bell"

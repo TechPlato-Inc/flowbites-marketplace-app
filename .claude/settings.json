@@ -70,7 +70,12 @@
       "Bash(git remote *)",
       "Bash(find . -name \".env\" -not -path \"./node_modules/*\")",
       "Bash(find . -name \"*.pem\" -not -path \"./node_modules/*\")",
-      "Bash(find . -name \"credentials*\" -not -path \"./node_modules/*\")"
+      "Bash(find . -name \"credentials*\" -not -path \"./node_modules/*\")",
+      "Bash(git branch *)",
+      "Bash(git push *)",
+      "Bash(git fetch *)",
+      "Bash(git rebase *)",
+      "Bash(git stash *)"
     ],
     "additionalDirectories": [
       "/tmp"

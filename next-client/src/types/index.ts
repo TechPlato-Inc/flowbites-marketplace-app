@@ -5,6 +5,7 @@ export interface User {
   role: "buyer" | "creator" | "admin" | "super_admin" | "staff";
   permissions?: string[];
   avatar?: string;
+  bio?: string;
   createdAt: string;
 }
 
