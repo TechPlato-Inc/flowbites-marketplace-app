@@ -13,7 +13,7 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "*.flowbites.com",
-        pathname: "/uploads/**",
+        pathname: "/**",
       },
       {
         protocol: "https",
@@ -25,23 +25,17 @@ const nextConfig = {
         hostname: "*.railway.app",
         pathname: "/uploads/**",
       },
+      // AWS backend (replace with your actual domain)
+      {
+        protocol: "https",
+        hostname: "*.amazonaws.com",
+        pathname: "/**",
+      },
     ],
   },
 
-  async rewrites() {
-    const apiUrl =
-      process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5001";
-    return [
-      {
-        source: "/api/:path*",
-        destination: `${apiUrl}/api/:path*`,
-      },
-      {
-        source: "/uploads/:path*",
-        destination: `${apiUrl}/uploads/:path*`,
-      },
-    ];
-  },
+  // rewrites() removed — frontend calls AWS backend directly via NEXT_PUBLIC_API_URL
+  // Cloudflare Pages does not support Next.js server-side rewrites
 };
 
 module.exports = nextConfig;

@@ -1,0 +1,13 @@
+node_modules
+.env
+.env.local
+.env.*.local
+*.log
+npm-debug.log*
+server.log
+tests
+uploads
+.git
+.gitignore
+README.md
+railway.toml
